@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corazón de Alcayota | Dulce Artesanal Tucumano</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Rokkitt for a rustic, vintage serif feel matching the logo, Lato for clean body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Rokkitt:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS Setup with Custom Brand Colors -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            cream: '#F4F2EB',
+                            olive: '#5A6B31',
+                            darkOlive: '#3E4A22',
+                            mustard: '#D19A29',
+                            darkText: '#2D2B26',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Rokkitt', 'serif'],
+                        body: ['Lato', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(90, 107, 49, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #F4F2EB;
+            color: #2D2B26;
+        }
+        
+        .texture-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 50;
+        }
+
+        .hover-scale {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-scale:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(90, 107, 49, 0.3);
+        }
+
+        /* Loading animation for AI Text */
+        .dots-loading::after {
+            content: '.';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { color: rgba(0,0,0,0); text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0); }
+            40% { color: inherit; text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0); }
+            60% { text-shadow: .25em 0 0 inherit, .5em 0 0 rgba(0,0,0,0); }
+            80%, 100% { text-shadow: .25em 0 0 inherit, .5em 0 0 inherit; }
+        }
+    </style>
+</head>
+<body class="font-body antialiased overflow-x-hidden relative">
+
+    <div class="texture-overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-40 top-0 transition-all duration-300 bg-brand-cream/95 backdrop-blur-sm border-b border-brand-mustard/20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="relative w-24 h-16 md:w-32 md:h-20 flex items-center justify-center filter drop-shadow-md transition-transform hover:scale-105">
+                        <img src="https://scontent.ftuc1-1.fna.fbcdn.net/v/t39.30808-6/723456360_2127366125327031_8265097093445492776_n.jpg?stp=dst-jpg_tt6&cstp=mx626x399&ctp=s626x399&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=OLRMsRBPePYQ7kNvwG9d1Iy&_nc_oc=Adrkgj6uY1ajgNhjWn1pdFzN6jGh8wWB3UscuNsDvQsFWt8UAvtdtdlWINVhTP7XFtU&_nc_zt=23&_nc_ht=scontent.ftuc1-1.fna&_nc_gid=ey6Yh_UiLR5WpiDXemKZIA&_nc_ss=7b2a8&oh=00_Af9W9XUu2DgWqu6Fikr1DBwWqonCv_OKNd_2shK-eJPIfw&oe=6A37AEED" class="w-full h-full object-contain mix-blend-multiply rounded-2xl" alt="Logo Corazón de Alcayota">
+                    </div>
+                    <span class="ml-3 font-heading font-bold text-2xl tracking-wide text-brand-olive hidden sm:block">
+                        Corazón de Alcayota
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#historia" class="text-brand-darkText hover:text-brand-mustard font-semibold transition-colors duration-200">Nuestra Historia</a>
+                    <a href="#producto" class="text-brand-darkText hover:text-brand-mustard font-semibold transition-colors duration-200">El Producto</a>
+                    <a href="#galeria" class="text-brand-darkText hover:text-brand-mustard font-semibold transition-colors duration-200">Galería</a>
+                    <a href="#comprar" class="bg-brand-olive hover:bg-brand-darkOlive text-white px-6 py-2 rounded-full font-bold shadow-md transition-colors duration-300">
+                        Comprar
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button class="text-brand-olive hover:text-brand-darkOlive focus:outline-none p-2" id="mobile-menu-btn">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="md:hidden hidden bg-brand-cream border-t border-brand-mustard/20" id="mobile-menu">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3 text-center">
+                <a href="#historia" class="block px-3 py-2 text-brand-darkText font-semibold">Nuestra Historia</a>
+                <a href="#producto" class="block px-3 py-2 text-brand-darkText font-semibold">El Producto</a>
+                <a href="#galeria" class="block px-3 py-2 text-brand-darkText font-semibold">Galería</a>
+                <a href="#comprar" class="block px-3 py-2 text-brand-olive font-bold">Hacer Pedido</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 md:pt-40 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10">
+        <div class="w-full md:w-1/2 flex flex-col justify-center text-center md:text-left">
+            <div class="inline-flex items-center justify-center md:justify-start space-x-2 mb-4">
+                <span class="h-px w-8 bg-brand-mustard"></span>
+                <span class="text-brand-mustard font-bold uppercase tracking-widest text-sm">Pura Hebra y Amor</span>
+                <span class="h-px w-8 bg-brand-mustard"></span>
+            </div>
+            
+            <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl font-extrabold text-brand-olive leading-tight mb-6">
+                El auténtico sabor <br/> <span class="text-brand-mustard">Tucumano</span> en tu mesa.
+            </h1>
+            
+            <p class="text-lg md:text-xl text-brand-darkText/80 mb-8 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                Elaborado artesanalmente siguiendo la receta tradicional de nuestras abuelas. Textura de pura hebra, brillo natural y el inconfundible acompañamiento de nueces de primera calidad.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <a href="#comprar" class="bg-brand-olive hover:bg-brand-darkOlive text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-1">
+                    <i class="fab fa-whatsapp text-xl"></i> Quiero mi frasco
+                </a>
+                <a href="#producto" class="bg-transparent border-2 border-brand-olive text-brand-olive hover:bg-brand-olive hover:text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 text-center">
+                    Saber más
+                </a>
+            </div>
+        </div>
+
+        <div class="w-full md:w-1/2 relative mt-8 md:mt-0">
+            <div class="absolute inset-0 bg-brand-mustard/20 rounded-full blur-3xl transform scale-90 -z-10"></div>
+            
+            <!-- IMAGEN DEL FRASCO MANUAL -->
+            <div class="relative w-full max-w-lg mx-auto aspect-square flex items-center justify-center bg-white/30 rounded-2xl border border-brand-mustard/20 shadow-soft overflow-hidden">
+                <img src="https://scontent.ftuc1-2.fna.fbcdn.net/v/t39.30808-6/723256592_2127367195326924_9134977660839809497_n.jpg?stp=dst-jpg_tt6&cstp=mx1313x751&ctp=s1313x751&_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_ohc=4-YuftO3JpMQ7kNvwEL10r2&_nc_oc=Adq7XE4HkXOgdlnE3bKSXTeOQpdWz7D_Vwg6S2IeAztM2l9MGCqTLs0em1aVqiRkTiA&_nc_zt=23&_nc_ht=scontent.ftuc1-2.fna&_nc_gid=wT6v0debT_u7sNeiZnk_YA&_nc_ss=7b2a8&oh=00_Af_f3lK_DXr9BwpZGansEl_bWgT835cRgWJiejPFBe6E0g&oe=6A37A5E1" 
+                     alt="Frasco de Dulce de Cayote Corazón de Alcayota" 
+                     class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Strip -->
+    <div class="bg-brand-olive text-white py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="flex flex-col items-center p-4">
+                    <i class="fas fa-seedling text-4xl text-brand-mustard mb-4"></i>
+                    <h3 class="font-heading text-2xl font-bold mb-2">Ingredientes Naturales</h3>
+                    <p class="text-white/80">Solo cayote fresco, azúcar de caña y nueces seleccionadas. Sin conservantes artificiales.</p>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <i class="fas fa-hand-holding-heart text-4xl text-brand-mustard mb-4"></i>
+                    <h3 class="font-heading text-2xl font-bold mb-2">Pura Hebra</h3>
+                    <p class="text-white/80">Pelado y desmenuzado a mano para conservar la textura intacta de los hilos de la fruta.</p>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <i class="fas fa-map-marker-alt text-4xl text-brand-mustard mb-4"></i>
+                    <h3 class="font-heading text-2xl font-bold mb-2">Origen Tucumano</h3>
+                    <p class="text-white/80">Elaborado con amor en Tucumán, cuna de las mejores tradiciones dulces del norte argentino.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Description -->
+    <section id="producto" class="py-20 relative z-10 bg-white/50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="font-heading text-4xl md:text-5xl font-bold text-brand-olive mb-6">El Secreto de Nuestro Dulce</h2>
+            <div class="w-24 h-1 bg-brand-mustard mx-auto mb-8 rounded-full"></div>
+            
+            <p class="text-lg md:text-xl text-brand-darkText leading-relaxed mb-6">
+                <strong>Corazón de Alcayota</strong> no es un dulce industrializado. Es el resultado de horas de paciencia, fuego lento y un profundo respeto por la receta heredada de nuestra familia. 
+            </p>
+            <p class="text-lg text-brand-darkText/80 leading-relaxed mb-8">
+                El proceso comienza con la selección de cayotes en su punto justo de madurez. Luego, los horneamos cuidadosamente para que suelten sus fibras naturales, logrando esa inconfundible textura de "pura hebra". Al envasarlo en nuestros clásicos frascos de vidrio, añadimos nueces crujientes que contrastan perfectamente con la dulzura de la preparación.
+            </p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="py-20 bg-brand-cream relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-brand-olive mb-4">Experiencia de Sabor</h2>
+                <p class="text-brand-darkText/70 text-lg">Ideal para acompañar tus mejores momentos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1: Breakfast (Manual Image) -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-soft hover-scale bg-white h-72">
+                    <img src="https://scontent.ftuc1-1.fna.fbcdn.net/v/t39.30808-6/720200726_2127374848659492_7482666467491800304_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x653&ctp=s1024x653&_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=7ZP9HPl_upYQ7kNvwGLuJDd&_nc_oc=AdqwP2rSNj0usSCbYMPFhaUuX5NAglAR0vawgqF9xDqUAhuzixUedskrx8hNoxNcZFU&_nc_zt=23&_nc_ht=scontent.ftuc1-1.fna&_nc_gid=GcY4VnDOnUmuABTeLCqapw&_nc_ss=7b2a8&oh=00_Af_m0ok6GA6IALJUtQKzgEnfiBx51oignwNNmNLNKK19cg&oe=6A37A6CB" 
+                         alt="Dulce untado en pan casero" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end z-20">
+                        <div class="p-6">
+                            <h3 class="text-white font-heading font-bold text-2xl mb-1">Para el Desayuno</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2: Nuts (Manual Image) -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-soft hover-scale bg-white h-72">
+                    <img src="https://scontent.ftuc1-1.fna.fbcdn.net/v/t39.30808-6/723792411_2127376321992678_8597036619010577919_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x653&ctp=s1024x653&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Xv8Xr8Wi_VYQ7kNvwHGnB3w&_nc_oc=AdoXZ5iJWPKp_XKu9a6x0QISIW_FWsMbi6JB3LM8pm7kp-fX5kUQOm7r7zHK0-pqldo&_nc_zt=23&_nc_ht=scontent.ftuc1-1.fna&_nc_gid=ZOF4UG2VW6cKPns9bMbUnA&_nc_ss=7b2a8&oh=00_Af_t2P1P8BnO7HUqLlklrN3EjK2GwACsjbifnfGan9mJ6Q&oe=6A37A175" 
+                         alt="Nueces seleccionadas" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end z-20">
+                        <div class="p-6">
+                            <h3 class="text-white font-heading font-bold text-2xl mb-1">Nueces Seleccionadas</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3: Cheese/Dessert -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-soft hover-scale bg-white h-72">
+                    <img src="https://scontent.ftuc1-2.fna.fbcdn.net/v/t39.30808-6/723085267_2127379301992380_6561531482234787225_n.jpg?stp=dst-jpg_tt6&cstp=mx1024x653&ctp=s1024x653&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5_wBaZNtTQsQ7kNvwE7nrlc&_nc_oc=Adqf13UvChaqjD5dm-RpK5rqqb7QgCoH-dA7rNHRUtFo8mzypm1HPG3l12OFOVIvAN0&_nc_zt=23&_nc_ht=scontent.ftuc1-2.fna&_nc_gid=DaE8Xj8kmmtfrAGF6KFx4Q&_nc_ss=7b2a8&oh=00_Af_M4hIe8tV1gatCpKw7lTSCF3RjmYJaaxqZW0jZkOowyA&oe=6A37C6AB" 
+                         alt="Degustación con quesos" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end z-20">
+                        <div class="p-6">
+                            <h3 class="text-white font-heading font-bold text-2xl mb-1">El Postre Regional</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section id="comprar" class="py-24 relative z-10 overflow-hidden">
+        <div class="absolute inset-0 bg-brand-olive"></div>
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#D19A29 2px, transparent 2px); background-size: 30px 30px;"></div>
+
+        <div class="max-w-5xl mx-auto px-4 relative z-20 text-center">
+            <div class="bg-white inline-block p-4 rounded-3xl shadow-lg mb-8 border-2 border-brand-mustard/50 transition-transform hover:scale-105">
+                <div class="relative w-40 h-24 md:w-56 md:h-32 flex items-center justify-center">
+                    <img src="https://scontent.ftuc1-1.fna.fbcdn.net/v/t39.30808-6/723456360_2127366125327031_8265097093445492776_n.jpg?stp=dst-jpg_tt6&cstp=mx626x399&ctp=s626x399&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=OLRMsRBPePYQ7kNvwG9d1Iy&_nc_oc=Adrkgj6uY1ajgNhjWn1pdFzN6jGh8wWB3UscuNsDvQsFWt8UAvtdtdlWINVhTP7XFtU&_nc_zt=23&_nc_ht=scontent.ftuc1-1.fna&_nc_gid=ey6Yh_UiLR5WpiDXemKZIA&_nc_ss=7b2a8&oh=00_Af9W9XUu2DgWqu6Fikr1DBwWqonCv_OKNd_2shK-eJPIfw&oe=6A37AEED" class="w-full h-full object-contain" alt="Logo">
+                </div>
+            </div>
+
+            <h2 class="font-heading text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-md">
+                ¡Hacé tu pedido ya!
+            </h2>
+            <p class="text-xl md:text-2xl text-white/90 mb-12 max-w-2xl mx-auto">
+                Stock artesanal limitado. Asegurate tu frasco de vidrio de Corazón de Alcayota y recibilo directo en tu casa.
+            </p>
+
+            <div class="bg-white p-8 md:p-10 rounded-3xl shadow-2xl inline-block max-w-md w-full transform hover:scale-105 transition-transform duration-300 border-b-8 border-brand-mustard">
+                <div class="flex justify-center items-center mb-6">
+                    <div class="bg-green-100 text-green-600 w-20 h-20 rounded-full flex items-center justify-center text-4xl shadow-inner">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                </div>
+                <h3 class="font-heading text-3xl font-bold text-brand-darkText mb-2">Chateá con nosotros</h3>
+                <p class="text-brand-darkText/70 mb-8">Haz clic en el botón de abajo para enviarnos un mensaje directo y coordinar tu entrega.</p>
+                
+                <a href="https://wa.me/5493816930165?text=Hola!%20Quiero%20hacer%20un%20pedido." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-center w-full bg-[#25D366] hover:bg-[#1DA851] text-white font-bold py-4 px-6 rounded-xl text-xl shadow-lg transition-all duration-300">
+                    <i class="fab fa-whatsapp mr-3 text-2xl"></i>
+                    3816 93-0165
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darkText text-white/70 py-12 border-t-4 border-brand-mustard relative z-10">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4 bg-white p-3 rounded-2xl shadow-md transition-colors">
+                <div class="relative w-20 h-12 flex items-center justify-center">
+                    <img src="https://scontent.ftuc1-1.fna.fbcdn.net/v/t39.30808-6/723456360_2127366125327031_8265097093445492776_n.jpg?stp=dst-jpg_tt6&cstp=mx626x399&ctp=s626x399&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=OLRMsRBPePYQ7kNvwG9d1Iy&_nc_oc=Adrkgj6uY1ajgNhjWn1pdFzN6jGh8wWB3UscuNsDvQsFWt8UAvtdtdlWINVhTP7XFtU&_nc_zt=23&_nc_ht=scontent.ftuc1-1.fna&_nc_gid=ey6Yh_UiLR5WpiDXemKZIA&_nc_ss=7b2a8&oh=00_Af9W9XUu2DgWqu6Fikr1DBwWqonCv_OKNd_2shK-eJPIfw&oe=6A37AEED" class="w-full h-full object-contain" alt="Logo Footer">
+                </div>
+                <div class="pr-2">
+                    <h4 class="font-heading text-xl font-bold text-brand-darkOlive">Corazón de Alcayota</h4>
+                    <p class="text-sm text-brand-darkText">Pura Hebra y Amor - Tucumán</p>
+                </div>
+            </div>
+            
+            <div class="text-center text-xs mt-12 md:mt-0 opacity-50">
+                &copy; 2026 Corazón de Alcayota.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- Mobile Menu ---
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => { menu.classList.add('hidden'); });
+        });
+    </script>
+</body>
+</html>
